@@ -24,9 +24,17 @@ public class MainActivity2 extends AppCompatActivity implements AdapterView.OnIt
     int counter=0;
     boolean even;
     int base, num, jump;
+    boolean first = true;
 
     @Override
     public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+
+
+        if (first) {
+            first = false;
+            return;
+        }
+
         String bin = Integer.toString(num + i * jump, 2);
         String dec = Integer.toString(num + i * jump, 10);
         String hex = Integer.toString(num + i * jump, 16);
@@ -66,10 +74,6 @@ public class MainActivity2 extends AppCompatActivity implements AdapterView.OnIt
         spin = (Spinner) findViewById(R.id.spin);
         spin.setOnItemSelectedListener(this);
 
-        ArrayAdapter<String> adp = new ArrayAdapter<String>(this,
-                androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, numbers);
-        spin.setAdapter(adp);
-
         Intent si=getIntent();
         base=si.getIntExtra("base",0);
         num=si.getIntExtra("num",0);
@@ -83,6 +87,9 @@ public class MainActivity2 extends AppCompatActivity implements AdapterView.OnIt
             numbers[i] = Integer.toString(num+ i *jump, base);
         }
 
+        ArrayAdapter<String> adp = new ArrayAdapter<String>(this,
+                androidx.appcompat.R.layout.support_simple_spinner_dropdown_item, numbers);
+        spin.setAdapter(adp);
 
         btn2.setOnClickListener(new View.OnClickListener() {
             @Override

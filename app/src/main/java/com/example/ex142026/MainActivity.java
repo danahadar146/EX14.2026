@@ -72,6 +72,7 @@ public class MainActivity extends AppCompatActivity{
             si.putExtra("base",base);
             startActivity(si);
         }
+        base=0;
     }
 
     @Override
